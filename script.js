@@ -48,3 +48,4 @@ document.getElementById("auto").onclick = () => { if (timer) return stop(); docu
 sym.oninput = () => { document.getElementById("symv").textContent = sym.value || "*"; const keep = pos; reset(); for (let i = 0; i <= keep; i++) { pos = i; show(i); } };
 cells.forEach((cl, i) => cl.onclick = () => { pos = i; show(i); });
 if (new URLSearchParams(location.search).has("run")) { for (let i = 0; i < ROWS * COLS; i++) { pos = i; show(i); } }
+if (!location.search.includes("run")) setTimeout(() => document.getElementById("auto").click(), 900);
